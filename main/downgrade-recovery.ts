@@ -9,7 +9,7 @@ import type {
   SchemaVersionMismatchError,
 } from './db';
 
-export const SENOVA_RELEASES_URL = 'https://github.com/SenovaDigitalLabs/senova-pos/releases';
+export const SENOVA_RELEASES_URL = 'https://github.com/NaveenChavan/senova-pos/releases';
 
 const BACKUP_PAGE_SIZE = 5;
 

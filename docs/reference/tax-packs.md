@@ -109,14 +109,14 @@ distributed and verified as one unit.
 first. The steps run in this order; each is a hard gate.
 
 1. **Catalog fetch.** `fetchRemoteTaxPackCatalog()` pages the GitHub Releases API for
-   `SenovaDigitalLabs/senova-pos-plugins`, 100 per page, at most `MAX_RELEASE_PAGES` (10) pages. A
+   `NaveenChavan/senova-pos-plugins`, 100 per page, at most `MAX_RELEASE_PAGES` (10) pages. A
    request that exceeds `MAX_CATALOG_BYTES` (1,000,000) is rejected.
 2. **Release filter.** Draft releases are skipped, and a release is considered only when its tag
    matches `^tax-pack-[a-z0-9][a-z0-9-]*-v\d+\.\d+\.\d+$`. A `catalog.json` asset is then located
    on that release.
 3. **Download URL guard.** `trustedReleaseDownloadUrl()` accepts a URL only when the protocol is
    `https`, the host is exactly `github.com`, there are no embedded credentials, and the path
-   starts with `/SenovaDigitalLabs/senova-pos-plugins/releases/download/`.
+   starts with `/NaveenChavan/senova-pos-plugins/releases/download/`.
 4. **Size caps.** The pack artifact is capped at `MAX_PACK_BYTES` (2,000,000) and the detached
    signature at `MAX_SIGNATURE_BYTES` (4,096).
 5. **Digest.** The SHA-256 of the pack JSON must equal the catalog entry's `digest`.

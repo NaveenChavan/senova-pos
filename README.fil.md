@@ -8,7 +8,7 @@ Direktang tumatakbo ang SENOVA POS sa computer ng negosyo. Naka-save ang mga ord
 
 ## Kunin ang SENOVA POS
 
-I-download ang pinakabagong installer mula sa [GitHub Releases](https://github.com/SenovaDigitalLabs/senova-pos/releases), o i-install ito mula sa app store ng iyong platform. Maaari ring gamitin ang [Mac App Store](https://apps.apple.com/in/app/flo-cafe/id6763136018), [Microsoft Store](https://apps.microsoft.com/detail/9n1md6585p4q), o [Snap Store](https://snapcraft.io/flocafe).
+I-download ang pinakabagong installer mula sa [GitHub Releases](https://github.com/NaveenChavan/senova-pos/releases).
 
 May Windows installer, macOS DMG, at AppImage, `.deb`, `.rpm`, at Snap package para sa Linux ang mga release. Para sa mga detalye tungkol sa Linux package, update, FUSE, printing permission, at system tray, tingnan ang [Linux installation and support guide](docs/linux.md).
 
@@ -29,14 +29,14 @@ Ang mga install mula sa App Store at Microsoft Store ay dapat alisin sa kaukulan
 
 ```sh
 # macOS
-curl -fsSL https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
+curl -fsSL https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
 chmod +x uninstall-macos.sh
 ./uninstall-macos.sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
+irm https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
 powershell -ExecutionPolicy Bypass -File .\uninstall-windows.ps1
 ```
 
@@ -85,7 +85,7 @@ Para sa detalye tungkol sa pag-author, validation, at schema ng pack, tingnan an
 Kailangan ang Node.js 22 o mas bago para sa development:
 
 ```sh
-git clone https://github.com/SenovaDigitalLabs/senova-pos.git
+git clone https://github.com/NaveenChavan/senova-pos.git
 cd SENOVA POS
 npm install
 npm run dev
@@ -125,9 +125,13 @@ Kung kapaki-pakinabang sa iyo ang SENOVA POS, pag-isipang i-star ang repository.
 - [Internationalization and translations](docs/architecture/internationalization.md)
 - [Tax pack developer guide](docs/reference/tax-packs.md)
 - [Google Drive backup setup](docs/google-drive-setup.md)
-- [GitHub Issues](https://github.com/SenovaDigitalLabs/senova-pos/issues)
-- [GitHub Discussions](https://github.com/SenovaDigitalLabs/senova-pos/discussions)
+- [GitHub Issues](https://github.com/NaveenChavan/senova-pos/issues)
+- [GitHub Discussions](https://github.com/NaveenChavan/senova-pos/discussions)
 
 ## Lisensya
 
 Ang SENOVA POS ay open-source software sa ilalim ng [MIT License](LICENSE).
+
+## Pagkilala
+
+Ang SENOVA POS ay batay sa [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe), isang open-source point of sale na inilabas sa ilalim ng MIT License. Pinapanatili ng SENOVA Digital Labs ang fork na ito bilang SENOVA POS; tingnan ang [LICENSE](LICENSE) para sa orihinal at karagdagang copyright notice.

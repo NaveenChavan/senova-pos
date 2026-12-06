@@ -4,8 +4,8 @@
   <p><strong>کافی، ریسٹورنٹ اور چھوٹے ہوڈ کے لیے مفت، اوپن سورس اور بغیر انٹرنیٹ کام کرنے والا پوائنٹ آف سیل۔</strong></p>
   <p>
     <a href="https://www.senovadigital.xyz/">ویب سائٹ</a> ·
-    <a href="https://github.com/SenovaDigitalLabs/senova-pos/releases">ڈاؤن لوڈ</a> ·
-    <a href="https://github.com/SenovaDigitalLabs/senova-pos/issues">خرابی کی اطلاع</a>
+    <a href="https://github.com/NaveenChavan/senova-pos/releases">ڈاؤن لوڈ</a> ·
+    <a href="https://github.com/NaveenChavan/senova-pos/issues">خرابی کی اطلاع</a>
   </p>
 </div>
 
@@ -13,11 +13,9 @@ SENOVA POS براہ راست آپ کے کاروبار کے کمپیوٹر پر �
 
 ## SENOVA POS حاصل کریں
 
-[GitHub Releases](https://github.com/SenovaDigitalLabs/senova-pos/releases) سے تازہ ترین انstaller ڈاؤن لوڈ کریں یا اپنے پلیٹ فارم کی ایپ اسٹور سے انسٹال کریں:
+[GitHub Releases](https://github.com/NaveenChavan/senova-pos/releases) سے تازہ ترین انstaller ڈاؤن لوڈ کریں یا اپنے پلیٹ فارم کی ایپ اسٹور سے انسٹال کریں:
 
-- macOS App Store
 - Microsoft Store
-- Snap Store
 
 ریلیزوں میں Windows انسٹالرز، macOS DMG اور Linux کے AppImage، `.deb`، `.rpm` اور Snap پیکجز شامل ہیں۔ Linux کے پیکیج، اپ ڈیٹ، پرنٹنگ کی اجازت اور ٹرے کے بارے میں مزید معلومات [Linux تنصیب اور معاونت](docs/linux.md) میں ہیں۔
 
@@ -72,7 +70,7 @@ SENOVA POS 131 ملکی پروفائلز اور 109 کرنسیوں کے ساتھ
 SENOVA POS کی ترقی کے لیے Node.js 22 یا اس سے نیا ورژن درکار ہے:
 
 ```sh
-git clone https://github.com/SenovaDigitalLabs/senova-pos.git
+git clone https://github.com/NaveenChavan/senova-pos.git
 cd SENOVA POS
 npm install
 npm run dev
@@ -94,3 +92,7 @@ npm run dev
 - [پرنٹنگ](docs/printers.md)
 - [ٹیکس پیکس](docs/reference/tax-packs.md)
 - [Linux](docs/linux.md)
+
+## اعتراف
+
+SENOVA POS اوپن سورس پوائنٹ آف سیل [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) پر مبنی ہے، جو MIT لائسنس کے تحت جاری کیا گیا ہے۔ SENOVA Digital Labs اس فورک کو SENOVA POS کے نام سے برقرار رکھتی ہے؛ اصل اور تبدیلیوں کے کاپی رائٹ نوٹسز کے لیے [LICENSE](LICENSE) دیکھیں۔

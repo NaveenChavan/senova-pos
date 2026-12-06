@@ -165,7 +165,18 @@ export function isTelemetrySuppressed(): boolean {
 }
 
 function matrixOffline(): boolean {
-  return isTelemetrySuppressed();
+  return isTelemetrySuppressed() || !telemetryCollectorUrl();
+}
+
+function telemetryCollectorUrl(): string | null {
+  const configured = process.env.SENOVA_TELEMETRY_URL?.trim();
+  if (!configured) return process.env.FLO_TELEMETRY_DEV === '1' ? TELEMETRY_URL : null;
+  try {
+    const url = new URL(configured);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function trackTelemetry<T>(operation: Promise<T>): Promise<T> {
@@ -178,7 +189,8 @@ async function sendEventImpl(
   eventType: string,
   payload?: Record<string, unknown>,
 ): Promise<boolean> {
-  if (matrixOffline() || !isTelemetryEnabled()) return false;
+  const collectorUrl = telemetryCollectorUrl();
+  if (!collectorUrl || isTelemetrySuppressed() || !isTelemetryEnabled()) return false;
 
   try {
     const offlineSignal = getOfflineModeAbortSignal();
@@ -187,7 +199,7 @@ async function sendEventImpl(
     const provenance = readCountryProvenance();
     const country = provenance.country ?? undefined;
     const currency = normalizeSupportedCurrencyCode(getSettingValue('currency')) ?? undefined;
-    const response = await fetch(TELEMETRY_URL, {
+    const response = await fetch(collectorUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -358,8 +370,10 @@ function safeAnonymousDiagnosticProjection(
 export async function sendAnonymousDiagnosticReport(
   report: Record<string, unknown>,
 ): Promise<AnonymousDiagnosticResult> {
+  const collectorUrl = telemetryCollectorUrl();
   if (
-    matrixOffline() ||
+    !collectorUrl ||
+    isTelemetrySuppressed() ||
     telemetryStopping ||
     !isTelemetryEnabled() ||
     !isDiagnosticsConsentEnabled() ||
@@ -373,7 +387,7 @@ export async function sendAnonymousDiagnosticReport(
     const offlineSignal = getOfflineModeAbortSignal();
     const anonId = ensureTelemetryAnonId();
     const build = getBuildIdentity();
-    const response = await fetch(TELEMETRY_URL, {
+    const response = await fetch(collectorUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

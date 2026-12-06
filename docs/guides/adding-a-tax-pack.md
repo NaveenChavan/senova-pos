@@ -97,7 +97,7 @@ contain nested quantifiers (check 25).
 ## 7. Publish
 
 Packs are published as GitHub releases in the separate
-`SenovaDigitalLabs/senova-pos-plugins` repository, not in this one. Commit the pack JSON to
+`NaveenChavan/senova-pos-plugins` repository, not in this one. Commit the pack JSON to
 `main/tax-packs/` here so the source is versioned with the engine that consumes it.
 
 Then create a release whose tag matches:
@@ -111,7 +111,7 @@ format is enforced, not advisory: `scripts/tax-packs/prepare-release.cjs` matche
 `TAG_PATTERN` and throws if it does not conform.
 
 The release process runs in the SENOVA POS-Plugins repository through
-[`.github/workflows/tax-pack-release.yml`](https://github.com/SenovaDigitalLabs/senova-pos-plugins/blob/main/.github/workflows/tax-pack-release.yml):
+[`.github/workflows/tax-pack-release.yml`](https://github.com/NaveenChavan/senova-pos-plugins/blob/main/.github/workflows/tax-pack-release.yml):
 
 1. The workflow tests `scripts/tax-packs/prepare-release.cjs` before it accesses the signing secret.
 2. The script resolves the tag to a pack id and version, checks that the tag version matches the

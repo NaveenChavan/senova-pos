@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { createHash, createPrivateKey, sign } = require('crypto');
 
-const REPOSITORY = 'SenovaDigitalLabs/senova-pos-plugins';
+const REPOSITORY = 'NaveenChavan/senova-pos-plugins';
 const TAG_PATTERN = /^tax-pack-([a-z0-9][a-z0-9-]*)-v(\d+\.\d+\.\d+)$/;
 
 function parseArgs(argv) {

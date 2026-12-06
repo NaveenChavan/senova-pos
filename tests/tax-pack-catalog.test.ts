@@ -17,7 +17,7 @@ import {
 import dualRatePack from './fixtures/synthetic-dual-rate-pack.json';
 
 const releaseTag = 'tax-pack-test-dual-rate-pack-v1.1.0';
-const releaseBase = `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${releaseTag}`;
+const releaseBase = `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${releaseTag}`;
 
 function response(value: string, status = 200): Response {
   return new Response(value, {
@@ -171,13 +171,13 @@ test('catalog discovery finds the newest tax-pack release and verifies its detac
   const fetchImpl: typeof fetch = async (input) => {
     const url = String(input);
     if (
-      url.startsWith('https://api.github.com/repos/SenovaDigitalLabs/senova-pos-plugins/releases')
+      url.startsWith('https://api.github.com/repos/NaveenChavan/senova-pos-plugins/releases')
     ) {
       return response(
         JSON.stringify([
           {
             tag_name: releaseTag,
-            html_url: `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/tag/${releaseTag}`,
+            html_url: `https://github.com/NaveenChavan/senova-pos-plugins/releases/tag/${releaseTag}`,
             draft: false,
             assets: [{ name: 'catalog.json', browser_download_url: catalogUrl }],
           },
@@ -239,7 +239,7 @@ test('download rejects digest mismatches, signature tampering, and non-release U
         packs: [
           {
             ...fixture.entry,
-            downloadUrl: `https://github.com/SenovaDigitalLabs/senova-pos/releases/download/${releaseTag}/pack.json`,
+            downloadUrl: `https://github.com/NaveenChavan/senova-pos/releases/download/${releaseTag}/pack.json`,
           },
         ],
       }),
@@ -297,9 +297,9 @@ test('release builder signs exact pack bytes and preserves other catalog entries
           publishedAt: '2026-01-01',
           minFloVersion: '2.4.0',
           downloadUrl:
-            'https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/tax-pack-test-flat-rate-pack-v1.0.0/test-flat-rate-pack-v1.0.0.json',
+            'https://github.com/NaveenChavan/senova-pos-plugins/releases/download/tax-pack-test-flat-rate-pack-v1.0.0/test-flat-rate-pack-v1.0.0.json',
           signatureUrl:
-            'https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/tax-pack-test-flat-rate-pack-v1.0.0/test-flat-rate-pack-v1.0.0.json.sig',
+            'https://github.com/NaveenChavan/senova-pos-plugins/releases/download/tax-pack-test-flat-rate-pack-v1.0.0/test-flat-rate-pack-v1.0.0.json.sig',
           digest: '0'.repeat(64),
         },
       ],

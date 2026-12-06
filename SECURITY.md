@@ -2,7 +2,7 @@
 
 ## Report a vulnerability privately
 
-Do not open a public issue for a suspected vulnerability. Use a [private GitHub vulnerability report](https://github.com/SenovaDigitalLabs/senova-pos/security/advisories/new) when possible, or email [info@senovadigital.xyz](mailto:info@senovadigital.xyz) with `SECURITY` in the subject line.
+Do not open a public issue for a suspected vulnerability. Use a [private GitHub vulnerability report](https://github.com/NaveenChavan/senova-pos/security/advisories/new) when possible, or email [info@senovadigital.xyz](mailto:info@senovadigital.xyz) with `SECURITY` in the subject line.
 
 Include the affected version, a clear description, reproduction steps or proof of concept, expected impact, and any suggested mitigation. Remove customer data, credentials, access tokens, database files, and private URLs before sending a report.
 

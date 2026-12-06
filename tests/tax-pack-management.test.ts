@@ -945,7 +945,7 @@ async function main() {
       privateKey,
     ).toString('base64');
     const releaseTag = 'tax-pack-test-legacy-in-pack-v1.1.0';
-    const releaseBase = `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${releaseTag}`;
+    const releaseBase = `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${releaseTag}`;
     const catalogEntry = {
       id: downloadedPack.id,
       publisher: downloadedPack.publisher,
@@ -1127,7 +1127,7 @@ async function main() {
       privateKey,
     ).toString('base64');
     const wrappedTag = 'tax-pack-test-legacy-in-pack-v1.3.0';
-    const wrappedBase = `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${wrappedTag}`;
+    const wrappedBase = `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${wrappedTag}`;
     const wrappedEntry = {
       id: wrappedPack.id,
       publisher: wrappedPack.publisher,
@@ -1657,7 +1657,7 @@ async function main() {
       privateKey,
     ).toString('base64');
     const labelsTag = 'tax-pack-test-labels-in-pack-v2.0.0';
-    const labelsBase = `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${labelsTag}`;
+    const labelsBase = `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${labelsTag}`;
     const labelsEntry = {
       id: labelsPack.id,
       publisher: labelsPack.publisher,
@@ -1942,7 +1942,7 @@ async function main() {
         privateKey,
       ).toString('base64');
       const rejectTag = 'tax-pack-test-labels-reject-pack-v9.0.0';
-      const rejectBase = `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${rejectTag}`;
+      const rejectBase = `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${rejectTag}`;
       const rejectEntry = {
         id: rejectPack.id,
         publisher: rejectPack.publisher,
@@ -2013,7 +2013,7 @@ async function main() {
     };
     const reinstallCatalogUrl = `${wrappedBase}/reinstall-catalog.json`;
     const reinstallReleasesUrl =
-      'https://api.github.com/repos/SenovaDigitalLabs/senova-pos-plugins/releases?per_page=100&page=1';
+      'https://api.github.com/repos/NaveenChavan/senova-pos-plugins/releases?per_page=100&page=1';
     const reinstallFetch = async (input: string | URL | Request) => {
       const url = String(input);
       if (url === reinstallReleasesUrl) {
@@ -2021,7 +2021,7 @@ async function main() {
           JSON.stringify([
             {
               tag_name: wrappedTag,
-              html_url: `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/tag/${wrappedTag}`,
+              html_url: `https://github.com/NaveenChavan/senova-pos-plugins/releases/tag/${wrappedTag}`,
               draft: false,
               assets: [{ name: 'catalog.json', browser_download_url: reinstallCatalogUrl }],
             },
@@ -2167,7 +2167,7 @@ async function main() {
       privateKey,
     ).toString('base64');
     const newCountryTag = 'tax-pack-brand-new-country-pack-v1.0.0';
-    const newCountryBase = `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${newCountryTag}`;
+    const newCountryBase = `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${newCountryTag}`;
     const newCountryEntry = {
       id: newCountryPack.id,
       publisher: newCountryPack.publisher,
@@ -2212,8 +2212,8 @@ async function main() {
       ...catalogEntry,
       version: incompatiblePack.version,
       minFloVersion: incompatiblePack.minFloVersion,
-      downloadUrl: `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${incompatibleTag}/test-legacy-in-pack-v1.2.0.json`,
-      signatureUrl: `https://github.com/SenovaDigitalLabs/senova-pos-plugins/releases/download/${incompatibleTag}/test-legacy-in-pack-v1.2.0.json.sig`,
+      downloadUrl: `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${incompatibleTag}/test-legacy-in-pack-v1.2.0.json`,
+      signatureUrl: `https://github.com/NaveenChavan/senova-pos-plugins/releases/download/${incompatibleTag}/test-legacy-in-pack-v1.2.0.json.sig`,
       digest: taxPackSha256(incompatiblePackJson),
     };
     const incompatibleFetch = async (input: string | URL | Request) =>

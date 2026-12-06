@@ -247,6 +247,6 @@ For the pack schema, trust model, and catalog mechanics, see the [tax pack refer
 
 ## Getting help
 
-- **Operator & general questions:** [GitHub Discussions](https://github.com/SenovaDigitalLabs/senova-pos/discussions)
-- **Bug reports & feature requests:** [GitHub Issues](https://github.com/SenovaDigitalLabs/senova-pos/issues)
+- **Operator & general questions:** [GitHub Discussions](https://github.com/NaveenChavan/senova-pos/discussions)
+- **Bug reports & feature requests:** [GitHub Issues](https://github.com/NaveenChavan/senova-pos/issues)
 - **Security vulnerabilities:** Report privately per [SECURITY.md](SECURITY.md) (do not open public issues)

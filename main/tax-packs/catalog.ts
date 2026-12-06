@@ -10,8 +10,8 @@ import { TRUSTED_TAX_PACK_SIGNING_PUBLIC_KEY } from './trusted-signing-key';
 import { validateTemplateChargeRows, validateTemplateLabelsMap } from '../print/template-labels';
 
 const RELEASES_API_URL =
-  'https://api.github.com/repos/SenovaDigitalLabs/senova-pos-plugins/releases';
-const RELEASE_DOWNLOAD_PATH_PREFIX = '/SenovaDigitalLabs/senova-pos-plugins/releases/download/';
+  'https://api.github.com/repos/NaveenChavan/senova-pos-plugins/releases';
+const RELEASE_DOWNLOAD_PATH_PREFIX = '/NaveenChavan/senova-pos-plugins/releases/download/';
 const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_RELEASE_PAGES = 10;
 const MAX_CATALOG_BYTES = 1_000_000;

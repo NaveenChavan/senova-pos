@@ -39,6 +39,8 @@ assert.equal(macMainWindow.options.windowStatePersistence, true);
 assert.equal(macMainWindow.options.titleBarStyle, 'hiddenInset');
 assert.equal(windowsMainWindow.options.titleBarStyle, 'hidden');
 assert.equal(linuxMainWindow.options.titleBarStyle, 'hidden');
+assert.equal(linuxMainWindow.options.autoHideMenuBar, true);
+assert.equal(windowsMainWindow.options.autoHideMenuBar, false);
 assert.deepEqual(macMainWindow.options.titleBarOverlay, {
   color: '#ffffff',
   symbolColor: '#0a0a0a',

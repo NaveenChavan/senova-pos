@@ -35,8 +35,9 @@ const FLO_PATTERNS = [
   /(?:^|[\s\\/])SENOVA POS[\s_\-]*Cafe(?:\.exe)?(?:$|\s)/i,
   /(?:^|[\s\\/])SENOVA POS\.app(?:[\\/]Contents[\\/]MacOS[\\/]SENOVA POS)?(?:$|\s)/i,
   /(?:^|\s)com\.flo\.desktop(?:\.\S*)?(?:$|\s)/i,
+  /(?:^|\s)com\.senovadigitallabs\.pos(?:\.\S*)?(?:$|\s)/i,
   /(?:^|\s)flo[_\-]?pos(?:-service)?(?:\.exe)?(?:$|\s)/i,
-  /(?:^|\s)electron(?:\s+\S+)*\s+--appName=flo[_\-]?desktop(?:$|\s)/i,
+  /(?:^|\s)electron(?:\s+\S+)*\s+--appName=(?:senova-pos|flo[_\-]?desktop)(?:$|\s)/i,
   /(?:^|\s)(?:node|nodejs)(?:\s+\S+)*[\\/]SENOVA POS[\\/](?:dev-server\.js|dist[\\/](?:main[\\/])?index\.js)(?:$|\s)/i,
   /(?:^|\s)(?:node|nodejs)(?:\s+\S+)*\s+dev-server\.js(?:$|\s)/i,
 ];

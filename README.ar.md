@@ -4,8 +4,8 @@
   <p><strong>نظام نقاط بيع مجاني ومفتوح المصدر، يعمل دون اتصال بالإنترنت، للمقاهي والمطاعم والمطابخ الصغيرة.</strong></p>
   <p>
     <a href="https://www.senovadigital.xyz/">الموقع</a> ·
-    <a href="https://github.com/SenovaDigitalLabs/senova-pos/releases">التنزيل</a> ·
-    <a href="https://github.com/SenovaDigitalLabs/senova-pos/issues">الإبلاغ عن خطأ</a>
+    <a href="https://github.com/NaveenChavan/senova-pos/releases">التنزيل</a> ·
+    <a href="https://github.com/NaveenChavan/senova-pos/issues">الإبلاغ عن خطأ</a>
   </p>
 </div>
 
@@ -13,11 +13,9 @@ SENOVA POS يعمل مباشرة على جهاز المتجر. يتم تخزين
 
 ## الحصول على SENOVA POS
 
-حمّل أحدث مثبت من [إصدارات GitHub](https://github.com/SenovaDigitalLabs/senova-pos/releases)، أو قم بالتثبيت عبر متجر التطبيقات الخاص بنظام التشغيل:
+حمّل أحدث مثبت من [إصدارات GitHub](https://github.com/NaveenChavan/senova-pos/releases)، أو قم بالتثبيت عبر متجر التطبيقات الخاص بنظام التشغيل:
 
-- متجر تطبيقات macOS
 - متجر Microsoft
-- متجر Snap
 
 تتضمن الإصدارات مثبتات Windows، وملفات DMG لنظام macOS، وباقات AppImage و`.deb` و`.rpm` وSnap لنظام Linux. لمزيد من التفاصيل حول تثبيت Linux وتحديثاته وتصاريح الطباعة وسلوك شريط النظام، راجع [دليل التثبيت والدعم لنظام Linux](docs/linux.md).
 
@@ -64,7 +62,7 @@ Node.js مطلوب فقط لتطوير SENOVA POS وليس لتشغيل النس
 يتطلب تطوير SENOVA POS Node.js 22 أو إصدار أحدث:
 
 ```sh
-git clone https://github.com/SenovaDigitalLabs/senova-pos.git
+git clone https://github.com/NaveenChavan/senova-pos.git
 cd SENOVA POS
 npm install
 npm run dev
@@ -88,3 +86,7 @@ npm run dev
 - [docs/reference/tax-packs.md](docs/reference/tax-packs.md)
 - [docs/linux.md](docs/linux.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## شكر وتقدير
+
+يعتمد SENOVA POS على [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe)، نظام نقاط بيع مفتوح المصدر صادر برخصة MIT. تحافظ SENOVA Digital Labs على هذا الفرع تحت اسم SENOVA POS؛ راجع ملف [LICENSE](LICENSE) للاطلاع على إشعارات حقوق النشر الأصلية وإشعارات التعديلات.

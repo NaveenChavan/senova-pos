@@ -7239,7 +7239,7 @@ export default function SettingsPage() {
                 </p>
                 <div className="space-y-3">
                   <a
-                    href="https://github.com/SenovaDigitalLabs/senova-pos"
+                    href="https://github.com/NaveenChavan/senova-pos"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-brand hover:underline"

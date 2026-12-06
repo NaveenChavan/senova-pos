@@ -283,7 +283,9 @@ both ending in the same write (`applyOwnerRecovery` in
 
 - **Master PIN:** `POST /api/auth/recover-password` with the owner email, the Master PIN, and the
   new password. Works offline.
-- **FloAdmin email approval:** available when cloud account services are on, the cloud server URL
+- **FloAdmin email approval** (FloAdmin is an optional upstream cloud service, not included in this
+  project; see [cloud integrations](../architecture/cloud-integrations.md#floadmin-cloud-sync)):
+  available when cloud account services are on, the cloud server URL
   is the official FloAdmin endpoint in both SQLite and active runtime state, and an active owner
   account matches the registered owner email (`cloudSync.isEmailRecoveryAvailable()`, advertised as
   `cloudRecoveryAvailable` by `GET /api/auth/setup/status`). Updating an active owner's email in

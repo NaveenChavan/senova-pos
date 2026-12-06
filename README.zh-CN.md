@@ -8,7 +8,7 @@ SENOVA POS 直接运行在商家的电脑上。订单、客户、收据和备份
 
 ## 获取 SENOVA POS
 
-从 [GitHub Releases](https://github.com/SenovaDigitalLabs/senova-pos/releases) 下载最新安装程序，或通过平台的应用商店安装。也可以使用 [Mac App Store](https://apps.apple.com/in/app/flo-cafe/id6763136018)、[Microsoft Store](https://apps.microsoft.com/detail/9n1md6585p4q) 或 [Snap Store](https://snapcraft.io/flocafe)。
+从 [GitHub Releases](https://github.com/NaveenChavan/senova-pos/releases) ?????????
 
 发行版本包含 Windows 安装程序、macOS DMG，以及 Linux 的 AppImage、`.deb`、`.rpm` 和 Snap 软件包。有关 Linux 软件包、更新、FUSE、打印权限和系统托盘行为的信息，请参阅 [Linux 安装与支持指南](docs/linux.md)。
 
@@ -29,14 +29,14 @@ Node.js 仅用于开发 SENOVA POS，运行打包版本不需要 Node.js。
 
 ```sh
 # macOS
-curl -fsSL https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
+curl -fsSL https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
 chmod +x uninstall-macos.sh
 ./uninstall-macos.sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
+irm https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
 powershell -ExecutionPolicy Bypass -File .\uninstall-windows.ps1
 ```
 
@@ -85,7 +85,7 @@ SENOVA POS 提供通用计算引擎，以及针对区域规则、税务类别和
 开发 SENOVA POS 需要 Node.js 22 或更高版本：
 
 ```sh
-git clone https://github.com/SenovaDigitalLabs/senova-pos.git
+git clone https://github.com/NaveenChavan/senova-pos.git
 cd SENOVA POS
 npm install
 npm run dev
@@ -125,9 +125,13 @@ Next.js 渲染器
 - [国际化与翻译](docs/architecture/internationalization.md)
 - [税务包开发指南](docs/reference/tax-packs.md)
 - [Google Drive 备份设置](docs/google-drive-setup.md)
-- [GitHub Issues](https://github.com/SenovaDigitalLabs/senova-pos/issues)
-- [GitHub Discussions](https://github.com/SenovaDigitalLabs/senova-pos/discussions)
+- [GitHub Issues](https://github.com/NaveenChavan/senova-pos/issues)
+- [GitHub Discussions](https://github.com/NaveenChavan/senova-pos/discussions)
 
 ## 许可证
 
 SENOVA POS 是采用 [MIT 许可证](LICENSE) 发布的开源软件。
+
+## 致谢
+
+SENOVA POS 基于开源销售点系统 [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) 开发，该项目以 MIT 许可证发布。SENOVA Digital Labs 以 SENOVA POS 之名维护此分支；原始版权声明和修改版权声明见 [LICENSE](LICENSE)。

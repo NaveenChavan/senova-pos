@@ -109,6 +109,10 @@ The same `telemetry_enabled` switch also gates PostHog usage events and the inst
 described under PostHog below. The collector at `https://telemetry.senovadigitallabs.example/collect` sends no name
 and no email.
 
+The anonymous collector uses the HTTPS address configured in
+`SENOVA_TELEMETRY_URL`. With no configured collector, the POS skips anonymous
+transmission. Consent and offline-mode restrictions still apply.
+
 **Run mode and install source.** Every telemetry event and every FloAdmin registration carries two
 provenance fields, so a merchant install is distinguishable from a developer's local run. `run_mode`
 is `packaged` or `dev`, read from `app.isPackaged`. `install_source` is `github`, `ms_store`,
@@ -494,6 +498,11 @@ uses and a reason the containing filesystem matters:
   connection attempt starts a clean pairing flow.
 
 ## FloAdmin cloud sync
+
+> **FloAdmin** is an optional cloud back office operated upstream by the original FloCafe project.
+> It is not included in, bundled with, or operated by SENOVA POS; it exists only as the trusted
+> endpoint this feature talks to when a store configures cloud account services. See
+> [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) for the upstream project.
 
 Optional synchronisation with the FloAdmin back office, plus account deletion and recovery.
 

@@ -8,7 +8,7 @@ O SENOVA POS funciona diretamente no computador do estabelecimento. Pedidos, cli
 
 ## Obter o SENOVA POS
 
-Baixe o instalador mais recente em [GitHub Releases](https://github.com/SenovaDigitalLabs/senova-pos/releases) ou instale-o pela loja de aplicativos da sua plataforma. Você também pode usar a [Mac App Store](https://apps.apple.com/in/app/flo-cafe/id6763136018), a [Microsoft Store](https://apps.microsoft.com/detail/9n1md6585p4q) ou a [Snap Store](https://snapcraft.io/flocafe).
+Baixe o instalador mais recente em [GitHub Releases](https://github.com/NaveenChavan/senova-pos/releases).
 
 As versões incluem instaladores para Windows, DMGs para macOS e pacotes AppImage, `.deb`, `.rpm` e Snap para Linux. Consulte o [guia de instalação e suporte do Linux](docs/linux.md) para informações sobre pacotes, atualizações, FUSE, permissões de impressão e comportamento da bandeja do sistema.
 
@@ -29,14 +29,14 @@ Instalações da App Store e da Microsoft Store devem ser removidas pela loja co
 
 ```sh
 # macOS
-curl -fsSL https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
+curl -fsSL https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
 chmod +x uninstall-macos.sh
 ./uninstall-macos.sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
+irm https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
 powershell -ExecutionPolicy Bypass -File .\uninstall-windows.ps1
 ```
 
@@ -85,7 +85,7 @@ Para detalhes sobre autoria, validação e esquema dos pacotes, consulte o [guia
 Para desenvolver o SENOVA POS, é necessário Node.js 22 ou posterior:
 
 ```sh
-git clone https://github.com/SenovaDigitalLabs/senova-pos.git
+git clone https://github.com/NaveenChavan/senova-pos.git
 cd SENOVA POS
 npm install
 npm run dev
@@ -125,9 +125,13 @@ Se o SENOVA POS for útil para você, considere deixar uma estrela no repositór
 - [Internacionalização e traduções](docs/architecture/internationalization.md)
 - [Guia de desenvolvimento de pacotes fiscais](docs/reference/tax-packs.md)
 - [Configuração de backup no Google Drive](docs/google-drive-setup.md)
-- [GitHub Issues](https://github.com/SenovaDigitalLabs/senova-pos/issues)
-- [GitHub Discussions](https://github.com/SenovaDigitalLabs/senova-pos/discussions)
+- [GitHub Issues](https://github.com/NaveenChavan/senova-pos/issues)
+- [GitHub Discussions](https://github.com/NaveenChavan/senova-pos/discussions)
 
 ## Licença
 
 SENOVA POS é um software de código aberto sob a [licença MIT](LICENSE).
+
+## Agradecimentos
+
+O SENOVA POS é baseado no [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe), um ponto de venda de código aberto licenciado sob a licença MIT. A SENOVA Digital Labs mantém este fork sob o nome SENOVA POS; consulte [LICENSE](LICENSE) para os avisos de copyright originais e das modificações.

@@ -72,6 +72,7 @@ export function createMainWindow(
     minHeight: 768,
     title: 'SENOVA POS - Restaurant Manager',
     titleBarStyle: platform === 'darwin' ? 'hiddenInset' : 'hidden',
+    autoHideMenuBar: platform === 'linux',
     ...(resolvedTitleBarMode === 'native-overlay'
       ? {
           titleBarOverlay: {

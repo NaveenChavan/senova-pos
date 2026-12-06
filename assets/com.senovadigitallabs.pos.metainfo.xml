@@ -4,7 +4,7 @@
   <name>SENOVA POS</name>
   <summary>Free, open-source POS for cafes and restaurants</summary>
   <developer id="com.flo">
-    <name>SenovaDigitalLabs</name>
+    <name>NaveenChavan</name>
   </developer>
 
   <metadata_license>CC0-1.0</metadata_license>
@@ -30,13 +30,13 @@
   <launchable type="desktop-id">senova-pos.desktop</launchable>
 
   <url type="homepage">https://www.senovadigital.xyz/</url>
-  <url type="vcs-browser">https://github.com/SenovaDigitalLabs/senova-pos</url>
-  <url type="bugtracker">https://github.com/SenovaDigitalLabs/senova-pos/issues</url>
-  <url type="help">https://github.com/SenovaDigitalLabs/senova-pos/discussions</url>
+  <url type="vcs-browser">https://github.com/NaveenChavan/senova-pos</url>
+  <url type="bugtracker">https://github.com/NaveenChavan/senova-pos/issues</url>
+  <url type="help">https://github.com/NaveenChavan/senova-pos/discussions</url>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/SenovaDigitalLabs/senova-pos/main/docs/images/senova-pos.webp</image>
+      <image>https://raw.githubusercontent.com/NaveenChavan/senova-pos/main/docs/images/senova-pos.webp</image>
       <caption>Point of Sale interface</caption>
     </screenshot>
   </screenshots>

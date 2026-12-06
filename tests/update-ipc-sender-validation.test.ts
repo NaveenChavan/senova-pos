@@ -761,9 +761,9 @@ async function runTests() {
   // Safe external HTTPS URL -> prevented in-window, opened externally
   navPrevented = false;
   openedExternalUrl = null;
-  willNavigate(mockNavEvent, 'https://github.com/SenovaDigitalLabs/senova-pos');
+  willNavigate(mockNavEvent, 'https://github.com/NaveenChavan/senova-pos');
   assert.equal(navPrevented, true, 'external HTTPS navigation prevented');
-  assert.equal(openedExternalUrl, 'https://github.com/SenovaDigitalLabs/senova-pos');
+  assert.equal(openedExternalUrl, 'https://github.com/NaveenChavan/senova-pos');
 
   // Safe external HTTP URL -> prevented in-window, opened externally
   navPrevented = false;

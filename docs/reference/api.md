@@ -7,6 +7,10 @@ rather than restated, at the end of each section.
 
 ## How to read this page
 
+> **FloAdmin**, referenced in the recovery and mobile-pairing endpoints below, is an optional
+> upstream cloud service (the FloCafe project's back office) and is not included in or operated by
+> this project; see [cloud integrations](../architecture/cloud-integrations.md#floadmin-cloud-sync).
+
 Three servers run inside the POS process:
 
 | Port   | Server     | What it serves                                                                         | Source                                           |

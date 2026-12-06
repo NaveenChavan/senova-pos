@@ -7,8 +7,8 @@ contact_links:
     url: https://www.senovadigital.xyz/
     about: Setup, installation, printers, backups, and operating guidance.
   - name: Architecture & general discussions
-    url: https://github.com/SenovaDigitalLabs/senova-pos/discussions
+    url: https://github.com/NaveenChavan/senova-pos/discussions
     about: Propose architecture changes, ask questions, or discuss early ideas.
   - name: Report a security vulnerability
-    url: https://github.com/SenovaDigitalLabs/senova-pos/security/advisories/new
+    url: https://github.com/NaveenChavan/senova-pos/security/advisories/new
     about: Report potential vulnerabilities privately per SECURITY.md.

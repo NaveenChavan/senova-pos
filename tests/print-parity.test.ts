@@ -19,7 +19,7 @@
  * explicit capability model; when that happens these marked assertions must
  * be updated intentionally — they are NOT permanent architecture.
  *
- * Issue: https://github.com/SenovaDigitalLabs/senova-pos/issues/439
+ * Issue: https://github.com/NaveenChavan/senova-pos/issues/439
  */
 
 import * as fs from 'node:fs';

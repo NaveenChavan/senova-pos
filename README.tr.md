@@ -8,7 +8,7 @@ SENOVA POS doğrudan işletmenin kendi bilgisayarında çalışır. Siparişler,
 
 ## SENOVA POS’yi edinin
 
-En yeni yükleyiciyi [GitHub Releases](https://github.com/SenovaDigitalLabs/senova-pos/releases) sayfasından indirin veya platformunuzun uygulama mağazasından yükleyin. Ayrıca [Mac App Store](https://apps.apple.com/in/app/flo-cafe/id6763136018), [Microsoft Store](https://apps.microsoft.com/detail/9n1md6585p4q) veya [Snap Store](https://snapcraft.io/flocafe) kullanılabilir.
+En yeni yükleyiciyi [GitHub Releases](https://github.com/NaveenChavan/senova-pos/releases) sayfasından indirin.
 
 Sürümlerde Windows yükleyicileri, macOS DMG dosyaları ve Linux için AppImage, `.deb`, `.rpm` ve Snap paketleri bulunur. Linux paketleri, güncellemeler, FUSE, yazdırma izinleri ve sistem tepsisi davranışı hakkında bilgi için [Linux kurulum ve destek kılavuzuna](docs/linux.md) bakın.
 
@@ -29,14 +29,14 @@ App Store ve Microsoft Store kurulumları ilgili mağaza veya işletim sistemi �
 
 ```sh
 # macOS
-curl -fsSL https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
+curl -fsSL https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-macos.sh -o uninstall-macos.sh
 chmod +x uninstall-macos.sh
 ./uninstall-macos.sh
 ```
 
 ```powershell
 # Windows PowerShell
-irm https://github.com/SenovaDigitalLabs/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
+irm https://github.com/NaveenChavan/senova-pos/releases/latest/download/uninstall-windows.ps1 -OutFile uninstall-windows.ps1
 powershell -ExecutionPolicy Bypass -File .\uninstall-windows.ps1
 ```
 
@@ -85,7 +85,7 @@ Paketlerin yazımı, doğrulanması ve şeması hakkında ayrıntılar için [ve
 SENOVA POS geliştirmek için Node.js 22 veya üzeri gerekir:
 
 ```sh
-git clone https://github.com/SenovaDigitalLabs/senova-pos.git
+git clone https://github.com/NaveenChavan/senova-pos.git
 cd SENOVA POS
 npm install
 npm run dev
@@ -125,9 +125,13 @@ SENOVA POS sizin için yararlıysa depoya yıldız vermeyi düşünün.
 - [Uluslararasılaştırma ve çeviriler](docs/architecture/internationalization.md)
 - [Vergi paketi geliştirici kılavuzu](docs/reference/tax-packs.md)
 - [Google Drive yedekleme kurulumu](docs/google-drive-setup.md)
-- [GitHub Issues](https://github.com/SenovaDigitalLabs/senova-pos/issues)
-- [GitHub Discussions](https://github.com/SenovaDigitalLabs/senova-pos/discussions)
+- [GitHub Issues](https://github.com/NaveenChavan/senova-pos/issues)
+- [GitHub Discussions](https://github.com/NaveenChavan/senova-pos/discussions)
 
 ## Lisans
 
 SENOVA POS, [MIT lisansı](LICENSE) ile lisanslanmış açık kaynaklı bir yazılımdır.
+
+## Teşekkürler
+
+SENOVA POS, MIT Lisansı altında yayınlanan açık kaynaklı bir satış noktası uygulaması olan [FloCafe](https://github.com/FreeOpenSourcePOS/FloCafe) projesine dayanmaktadır. SENOVA Digital Labs bu fork’u SENOVA POS adı altında sürdürmektedir; orijinal ve değişikliklere ait telif hakkı bildirimleri için [LICENSE](LICENSE) dosyasına bakın.

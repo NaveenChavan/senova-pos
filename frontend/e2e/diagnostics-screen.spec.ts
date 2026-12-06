@@ -73,7 +73,7 @@ test('operator sees a captured failure and the copy-for-support action', async (
 
   await copyButton.click();
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-  expect(clipboard, 'the clipboard holds exactly the text shown on screen').toBe(
+  expect(clipboard.replaceAll('\r\n', '\n'), 'the clipboard holds the text shown on screen').toBe(
     await preview.innerText(),
   );
 

@@ -467,7 +467,11 @@ process.exit(suite === 'test:failing-suite' ? 1 : 0);
         'test:suite-4': 'node -e ""',
         'test:suite-5': 'node -e ""',
         'test:failing-suite': 'node -e ""',
-        test: 'node scripts/run-test.cjs npm run test:suite-1 && node scripts/run-test.cjs npm run test:suite-2 && node scripts/run-test.cjs npm run test:suite-3 && node scripts/run-test.cjs npm run test:suite-4 && node scripts/run-test.cjs npm run test:suite-5',
+        test: 'npm run test:group-1 && npm run test:group-2',
+        'test:group-1':
+          'node scripts/run-test.cjs npm run test:suite-1 && node scripts/run-test.cjs npm run test:suite-2 && node scripts/run-test.cjs npm run test:suite-3',
+        'test:group-2':
+          'node scripts/run-test.cjs npm run test:suite-4 && node scripts/run-test.cjs npm run test:suite-5',
         'test-with-fail':
           'node scripts/run-test.cjs npm run test:suite-1 && node scripts/run-test.cjs npm run test:failing-suite && node scripts/run-test.cjs npm run test:suite-3',
       },
@@ -551,12 +555,15 @@ process.exit(suite === 'test:failing-suite' ? 1 : 0);
     );
   }
 
-  const suitePattern = /(?:bash\s+tests\/run-test\.sh\s+)?npm\s+run\s+(test:[\w-]+)/g;
-  const allSuites: string[] = [];
-  let match: RegExpExecArray | null;
-  while ((match = suitePattern.exec(testScript)) !== null) {
-    if (!allSuites.includes(match[1])) allSuites.push(match[1]);
-  }
+  const invokedSuites = (script: string) =>
+    [...script.matchAll(/npm\s+run\s+(test:[\w-]+)/g)].map((match) => match[1]);
+  const allSuites = [
+    ...new Set(
+      invokedSuites(testScript).flatMap((name) =>
+        name.startsWith('test:group-') ? invokedSuites(realPkg.scripts[name] ?? '') : [name],
+      ),
+    ),
+  ];
 
   assert.ok(
     allSuites.length >= 90,

@@ -2,11 +2,9 @@
 /*
  * CI test sharding for the SENOVA POS "Core test suite" (`npm test`).
  *
- * The canonical, ordered suite list lives in package.json's "test" script as a
- * chain of `node scripts/run-test.cjs npm run test:<name>` invocations. This helper
- * reads that script at run time (so there is no second list to drift), assigns
- * suites to shards round-robin by position, and runs this shard's subset with
- * the same `run-test.cjs` wrapper that `npm test` uses.
+ * The canonical, ordered suite list lives in the test groups called by the
+ * "test" script. Grouping keeps each npm invocation within Windows shell limits.
+ * This helper assigns the individual suites to shards round-robin by position.
  *
  * Usage:
  *   SHARD_TOTAL=4 SHARD_INDEX=0 node scripts/ci/run-test-shard.cjs
@@ -46,12 +44,25 @@ if (typeof testScript !== 'string' || testScript.length === 0) {
   process.exit(2);
 }
 
-const suitePattern = /(?:node\s+scripts\/run-test\.cjs\s+)?npm\s+run\s+(test:[\w-]+)/g;
-const suites = [];
-let match;
-while ((match = suitePattern.exec(testScript)) !== null) {
-  if (!suites.includes(match[1])) suites.push(match[1]);
+function suiteNames(script) {
+  return [
+    ...script.matchAll(/(?:node\s+scripts\/run-test\.cjs\s+)?npm\s+run\s+(test:[\w-]+)/g),
+  ].map((match) => match[1]);
 }
+
+const suites = [
+  ...new Set(
+    suiteNames(testScript).flatMap((name) => {
+      if (!name.startsWith('test:group-')) return [name];
+      const group = suiteNames(pkg.scripts[name] ?? '');
+      if (group.length === 0) {
+        console.error(`Could not extract any test suites from package.json "${name}" script.`);
+        process.exit(2);
+      }
+      return group;
+    }),
+  ),
+];
 
 if (suites.length === 0) {
   console.error('Could not extract any test suites from package.json "test" script.');
