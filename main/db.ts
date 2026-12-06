@@ -10393,6 +10393,19 @@ export const MIGRATIONS: { version: number; name: string; up: () => void }[] = [
       }
     },
   },
+  {
+    version: 126,
+    name: 'add_table_order_links',
+    up: () => {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS table_order_links (
+          table_id TEXT PRIMARY KEY REFERENCES tables(id) ON DELETE CASCADE,
+          token TEXT NOT NULL UNIQUE,
+          issued_by TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+        );
+      `);
+    },
+  },
 ];
 
 export function backfillWhatsAppMessageAttempts(

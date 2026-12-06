@@ -12,6 +12,7 @@ import * as fs from 'fs';
 import jwt from 'jsonwebtoken';
 import { registerRoutes } from './routes';
 import { malformedOrderBodyPayload } from './routes/orders';
+import { tableOrderGuestRoutes } from './routes/table-ordering';
 import { getJWTSecret } from './security/jwt-secret';
 import {
   databaseMaintenanceMiddleware,
@@ -245,6 +246,7 @@ export function startServer(): Promise<void> {
     });
 
     // ── Auth middleware (skips /api/health and /api/auth) ─────────────
+    app.use('/api/table-order', tableOrderGuestRoutes);
     app.use(requireAuth);
 
     // ── API health check ───────────────────────────────────────────────

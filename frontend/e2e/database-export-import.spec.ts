@@ -208,10 +208,15 @@ test.describe('Database Settings JSON Export and Import', () => {
     const uniqueCustomerName = `E2E Customer ${runId}`;
     const uniquePhone = `+1555019${Math.floor(1000 + Math.random() * 9000)}`;
     const fixtureTimestamp = '2020-01-01 00:00:00';
+    const currentExport = await page.request.get(`${BASE}/api/db/export`, {
+      headers: { Authorization: `Bearer ${getE2eToken()}` },
+    });
+    expect(currentExport.ok()).toBeTruthy();
+    const { schema_version } = await currentExport.json();
 
     const contaminatedPayload = {
       app: 'FloDesktop',
-      schema_version: '125',
+      schema_version,
       data: {
         settings: [],
         categories: [],

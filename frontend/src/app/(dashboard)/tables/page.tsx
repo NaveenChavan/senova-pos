@@ -22,6 +22,7 @@ import {
 import type { Table, Customer, Order, OrderItem } from '@/lib/types';
 import FloorplanEditor from '@/components/tables/FloorplanEditor';
 import MoveTableModal from '@/components/tables/MoveTableModal';
+import TableOrderingQr from '@/components/tables/TableOrderingQr';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/auth';
 import { tenantCan } from '@/lib/permissions';
@@ -978,6 +979,13 @@ export default function TablesPage() {
                             </span>
                             {canManageTables && (
                               <div className="flex items-center gap-2">
+                                {Boolean(table.is_active) && (
+                                  <TableOrderingQr
+                                    tableId={table.id}
+                                    tableName={table.name}
+                                    canIssue={tenantCan(currentTenant, 'orders.create')}
+                                  />
+                                )}
                                 <button
                                   type="button"
                                   onClick={() => openEdit(table)}

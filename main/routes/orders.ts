@@ -381,7 +381,7 @@ function orderIdempotencyKey(req: Request): string | null {
   return supplied;
 }
 
-function getStoredOrderReplay(
+export function getStoredOrderReplay(
   db: ReturnType<typeof getDatabase>,
   userId: string,
   idempotencyKey: string,
@@ -410,6 +410,18 @@ function getStoredOrderReplay(
   } catch {
     throw Object.assign(new Error('Stored order response is invalid'), { statusCode: 500 });
   }
+}
+
+type TableOrderSubmission = {
+  tableId: string;
+  actorId: string;
+  key: string;
+  hash: string;
+  items: Array<{ product_id: string; variant_id: string | null; quantity: number }>;
+};
+
+export function tableOrderReceipt(order: { order_number: string }) {
+  return { order_number: order.order_number };
 }
 
 function syncCustomerTagCounts(
@@ -1898,14 +1910,12 @@ router.get(
   },
 );
 
-router.post(
-  '/',
-  orderWriteRateLimit,
-  requirePermission('orders.create'),
-  asyncHandler(async (req: Request, res: Response) => {
+export async function createOrder(req: Request, res: Response, guest?: TableOrderSubmission) {
     let operationCommitted = false;
     try {
-      const body = req.body || {};
+      const body = guest
+        ? { type: 'dine_in', table_id: guest.tableId, items: guest.items }
+        : req.body || {};
       const {
         table_id,
         customer_id,
@@ -1928,13 +1938,13 @@ router.post(
         checkout_stage,
       } = body;
       // Carries optional service charge without automatic calculation policy.
-      const idempotencyKey = orderIdempotencyKey(req);
-      const idempotencyUserId = String((req as any).user.userId);
-      const requestHash = idempotencyKey
+      const idempotencyKey = guest?.key ?? orderIdempotencyKey(req);
+      const idempotencyUserId = guest?.actorId ?? String((req as any).user.userId);
+      const requestHash = guest?.hash ?? (idempotencyKey
         ? createHash('sha256').update(JSON.stringify(body)).digest('hex')
-        : null;
+        : null);
       // Always use authenticated user ID to ensure correct server visibility and attribution.
-      const authenticatedUserId = (req as any).user.userId;
+      const authenticatedUserId = guest?.actorId ?? (req as any).user.userId;
 
       if (!Array.isArray(items) || items.length === 0) {
         return res.status(400).json(orderRefusal(req, 'At least one item is required', 'no_items'));
@@ -2139,6 +2149,7 @@ router.post(
         ) as { order: any; qr_payload?: string | null; qr_data_url?: string | null } | null;
         if (replayed) {
           const replayedOrder = replayed.order;
+          if (guest) return res.json(tableOrderReceipt(replayedOrder));
           const qrPayload =
             replayed.qr_payload ??
             (replayedOrder?.dispatch_policy === 'on_payment'
@@ -2449,7 +2460,7 @@ router.post(
           const menuUnitPrice = unitPrice;
           let priceOverride: PriceOverrideInput | null = null;
           if (item.price_override !== undefined && item.price_override !== null) {
-            if (!hasPermission(authenticatedUserId, ITEM_PRICE_OVERRIDE_PERMISSION)) {
+            if (guest || !hasPermission(authenticatedUserId, ITEM_PRICE_OVERRIDE_PERMISSION)) {
               throw Object.assign(new Error('Only the owner can override item prices'), {
                 statusCode: 403,
                 diagnosticCode: 'PRICE_OVERRIDE_FORBIDDEN',
@@ -2714,6 +2725,15 @@ router.post(
           );
         }
 
+        if (guest) {
+          recordOrderAudit(db, {
+            orderId: Number(orderId),
+            actorUserId: authenticatedUserId,
+            action: 'table_qr_order_placed',
+            details: { table_id: guest.tableId },
+          });
+        }
+
         if (isScheduledCreation && scheduledOrderMeta) {
           recordOrderAudit(db, {
             orderId: Number(orderId),
@@ -2813,6 +2833,9 @@ router.post(
         }
       }
 
+      if (guest) {
+        return res.status(result.idempotentReplay ? 200 : 201).json(tableOrderReceipt(result.order));
+      }
       res.status(result.idempotentReplay ? 200 : 201).json({
         order: Object.assign({}, result.order, { items: result.orderItems }),
         ...(qrPayload ? { qr_payload: qrPayload, qr_data_url: qrDataUrl } : {}),
@@ -2849,7 +2872,13 @@ router.post(
           : {}),
       });
     }
-  }),
+}
+
+router.post(
+  '/',
+  orderWriteRateLimit,
+  requirePermission('orders.create'),
+  asyncHandler((req, res) => createOrder(req, res)),
 );
 
 router.patch(
@@ -3001,25 +3030,26 @@ router.post(
   }),
 );
 
-router.post(
-  '/:id/items',
-  orderWriteRateLimit,
-  requirePermission('orders.create'),
-  (req: Request, res: Response) => {
+export function appendOrderItems(
+  req: Request,
+  res: Response,
+  orderId: string,
+  guest?: TableOrderSubmission,
+) {
     let operationCommitted = false;
     try {
       const db = getDatabase();
-      const body = req.body || {};
+      const body = guest ? { items: guest.items } : req.body || {};
       const { items, special_instructions } = body;
-      const idempotencyKey = orderIdempotencyKey(req);
-      const idempotencyUserId = String((req as any).user.userId);
-      const requestHash = idempotencyKey
+      const idempotencyKey = guest?.key ?? orderIdempotencyKey(req);
+      const idempotencyUserId = guest?.actorId ?? String((req as any).user.userId);
+      const requestHash = guest?.hash ?? (idempotencyKey
         ? createHash('sha256')
-            .update(JSON.stringify({ order_id: req.params.id, items, special_instructions }))
+            .update(JSON.stringify({ order_id: orderId, items, special_instructions }))
             .digest('hex')
-        : null;
+        : null);
 
-      const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id) as any;
+      const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId) as any;
       if (!order) {
         return res.status(404).json({ error: 'Order not found' });
       }
@@ -3032,7 +3062,9 @@ router.post(
           idempotencyKey,
           requestHash,
         );
-        if (replayResponse) return res.json(replayResponse);
+        if (replayResponse) {
+          return res.json(guest ? tableOrderReceipt((replayResponse as any).order) : replayResponse);
+        }
       }
 
       if (!Array.isArray(items) || items.length === 0) {
@@ -3080,7 +3112,7 @@ router.post(
         // Re-fetch and re-validate order state inside transaction to prevent concurrency races.
         const currentOrder = db
           .prepare('SELECT * FROM orders WHERE id = ?')
-          .get(req.params.id) as any;
+          .get(orderId) as any;
         if (!currentOrder) {
           throw Object.assign(new Error('Order not found'), { statusCode: 404 });
         }
@@ -3096,14 +3128,14 @@ router.post(
           if (replayResponse) return { replayResponse };
         }
 
-        assertScheduledOrderUnpaidForEdit(db, req.params.id as string, currentOrder);
+        assertScheduledOrderUnpaidForEdit(db, orderId, currentOrder);
 
         if (
           db
             .prepare(
               'SELECT 1 FROM bills WHERE order_id = ? AND split_group_id IS NOT NULL LIMIT 1',
             )
-            .get(req.params.id)
+            .get(orderId)
         ) {
           throw Object.assign(new Error('Items cannot be changed after a check has been split'), {
             statusCode: 409,
@@ -3118,7 +3150,7 @@ router.post(
           .prepare(
             `SELECT 1 FROM bills WHERE order_id = ? AND payment_status IN ('refunded', 'partially_refunded') LIMIT 1`,
           )
-          .get(req.params.id);
+          .get(orderId);
         if (refundedBill) {
           throw Object.assign(new Error('Cannot add items to a refunded order'), {
             statusCode: 409,
@@ -3150,17 +3182,18 @@ router.post(
           : null;
         const isOnlineOrder = !!currentOrder.online_platform;
 
-        const insertedItemIds = insertOrderItems(db, req.params.id as string, items, {
+        const insertedItemIds = insertOrderItems(db, orderId, items, {
           tenantInfo,
           customer,
           isOnlineOrder,
           actorUserId: idempotencyUserId,
-          canOverridePrice: hasPermission(idempotencyUserId, ITEM_PRICE_OVERRIDE_PERMISSION),
+          canOverridePrice:
+            !guest && hasPermission(idempotencyUserId, ITEM_PRICE_OVERRIDE_PERMISSION),
           deferStockDeduction: deferUnreleased,
         });
 
         // BUG #3 FIX: Filter out terminal items from total recalculation.
-        const totals = calculateOrderTotals(db, req.params.id as string);
+        const totals = calculateOrderTotals(db, orderId);
         const { subtotal } = totals;
 
         // BUG #12 FIX: Preserve order-level discount (scale percentage proportionally)
@@ -3207,7 +3240,7 @@ router.post(
             roundOff,
             special_instructions || null,
             now(),
-            req.params.id,
+            orderId,
           );
         } else {
           db.prepare(`
@@ -3224,14 +3257,14 @@ router.post(
             syncedChargesJson,
             roundOff,
             now(),
-            req.params.id,
+            orderId,
           );
         }
 
         // BUG #4 FIX: Sync bill if it exists (add-items didn't update the bill)
         const existingBill = db
           .prepare("SELECT * FROM bills WHERE order_id = ? AND payment_status != 'paid'")
-          .get(req.params.id) as any;
+          .get(orderId) as any;
         if (existingBill) {
           const pack = getActiveCountryPack(tenantInfo.country);
           const { total: billTotal, adjustment: billRoundOff } = applyPayableRounding(
@@ -3260,22 +3293,25 @@ router.post(
         }
 
         recordOrderAudit(db, {
-          orderId: req.params.id as string,
+          orderId: orderId,
           actorUserId: idempotencyUserId,
           action: 'items_added',
-          details: { item_ids: insertedItemIds },
+          details: {
+            item_ids: insertedItemIds,
+            ...(guest ? { source: 'table_qr', table_id: guest.tableId } : {}),
+          },
         });
 
-        reconcileActiveOrderStatusFromItems(db, req.params.id as string, idempotencyUserId);
+        reconcileActiveOrderStatusFromItems(db, orderId, idempotencyUserId);
 
         const updatedOrder = parseRowJson(
-          db.prepare('SELECT * FROM orders WHERE id = ?').get(req.params.id),
+          db.prepare('SELECT * FROM orders WHERE id = ?').get(orderId),
         ) as any;
         const updatedItems = attachEffectiveAddons(
           db,
           db
             .prepare('SELECT * FROM order_items WHERE order_id = ?')
-            .all(req.params.id)
+            .all(orderId)
             .map(parseItemJson) as any[],
         );
         const addedItems = updatedItems.filter((item) => insertedItemIds.includes(Number(item.id)));
@@ -3293,15 +3329,19 @@ router.post(
       });
       operationCommitted = true;
 
-      if (result.replayResponse) return res.json(result.replayResponse);
-      cloudSync.recordOrderChanged(req.params.id as string, 'order.updated');
+      if (result.replayResponse) {
+        return res.json(
+          guest ? tableOrderReceipt((result.replayResponse as any).order) : result.replayResponse,
+        );
+      }
+      cloudSync.recordOrderChanged(orderId, 'order.updated');
       if (isUnreleasedOrderRow(result.updatedOrder)) {
         notifyOrderUpdated();
       } else {
         notifyKdsUpdate();
       }
 
-      res.json(result.response);
+      res.json(guest ? tableOrderReceipt(result.updatedOrder) : result.response);
     } catch (error: any) {
       res.locals.postHogError = error;
       console.error('[API] Internal error:', error);
@@ -3324,7 +3364,13 @@ router.post(
         ...(error.code ? { code: error.code } : {}),
       });
     }
-  },
+}
+
+router.post(
+  '/:id/items',
+  orderWriteRateLimit,
+  requirePermission('orders.create'),
+  (req, res) => appendOrderItems(req, res, req.params.id as string),
 );
 
 function evaluateOrderStatusPaymentBlock(

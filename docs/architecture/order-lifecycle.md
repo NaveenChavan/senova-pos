@@ -69,6 +69,30 @@ Order numbers are allocated inside the transaction. Request replay follows the
 The order starts `pending` with its totals snapshotted, and a `dine_in` order with a table marks the
 table `occupied`.
 
+## Customer table QR ordering
+
+In the **Tables** list, open **Order QR** for an active table, enable ordering,
+and download the PNG to print for that table. Issuing a link requires
+`tables.manage` and `orders.create`. Staff with `tables.manage` can download
+or disable a link. Disabling it invalidates printed copies.
+
+Connect customer phones to restaurant Wi-Fi that can reach the POS computer.
+The QR contains the POS computer's local address and port. Keep that address
+and port stable while using the printed codes. The menu and order submission
+work without internet access.
+
+The menu offers active products and variants. Staff take orders for items with
+required add-ons and handle customizations. Guests submit quantities and see the
+order number. Staff collect payment. The backend resolves the table from the QR
+link and calculates prices, charges, taxes, and inventory as for staff orders.
+
+The first submission opens a dine-in check and sends items to the kitchen.
+Later submissions add to the same eligible open check. Billing and KDS use the
+table on that order. Once a bill exists, or when the table is reserved, held, or
+being cleaned, customers are directed to staff. Retries with the same request
+key return the original order number. The audit log records the QR source and
+the staff account that issued the link.
+
 ## Scheduled orders and kitchen release
 
 Takeaway and delivery orders in the main POS (desktop and browser) can defer kitchen release by

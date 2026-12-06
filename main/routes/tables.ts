@@ -11,8 +11,10 @@ import { randomUUID } from 'crypto';
 import { hasPermission, requirePermission } from '../services/authorization';
 import { notifyKdsUpdate } from '../services/kds';
 import { cloudSync } from '../services/cloud-sync';
+import { tableOrderAdminRoutes } from './table-ordering';
 
 const router = Router();
+router.use('/:id/ordering-qr', tableOrderAdminRoutes);
 
 const ACTIVE_ORDER_STATUS_SQL = "status NOT IN ('completed', 'cancelled')";
 

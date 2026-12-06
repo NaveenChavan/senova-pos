@@ -282,6 +282,23 @@ Router: `main/routes/tables.ts`. Full path: `/api/tables`.
 | `POST`   | `/:id/move-order` | `ROLE_ACCESS.sales`        | path: `id`; body: `target_table_id`, `order_id`                                                                      | `{ order, sourceTable, targetTable }`. `400` when `target_table_id` is missing, matches `id`, or names an inactive table; `404` when either table or the active order is not found; `409` when the destination table has an active or held order or is `reserved`. |
 | `PATCH`  | `/:id/status`     | `ROLE_ACCESS.ownerManager` | path: `id`; body: `status`, `reservation_customer_id`                                                                | Body `status`, plus `reservation_customer_id` for reservation state.                                                                                                                                                                                               |
 
+#### Table ordering QR
+
+`GET /api/tables/:id/ordering-qr` requires `tables.manage`. It returns
+`{ link: { url, qr_data_url } }` or `{ link: null }`.
+`POST` on the same path requires `tables.manage` and `orders.create` and
+enables ordering on an active table. `DELETE` requires `tables.manage` and
+revokes the link. Both successful mutations return `204`.
+Redacted JSON exports and imports exclude QR links.
+
+The local-network guest page uses `GET /api/table-order/:token`. Its
+`/menu` subroute returns the table name, currency, and menu data.
+`POST /api/table-order/:token/orders` accepts JSON with `items` containing
+`product_id`, optional `variant_id`, and a positive integer `quantity`.
+Send a 32-character lowercase hexadecimal `Idempotency-Key` header.
+A successful response contains only `order_number`. See the
+[table ordering lifecycle](../architecture/order-lifecycle.md#customer-table-qr-ordering).
+
 ### Kitchen stations
 
 Router: `main/routes/kitchen-stations.ts`. Full path: `/api/kitchen-stations`.

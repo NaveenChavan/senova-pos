@@ -84,6 +84,7 @@ const EXPORT_EXCLUDE_TABLES = new Set([
   'local_diagnostics',
   'kds_pairing_tokens',
   'customer_display_tokens',
+  'table_order_links',
   'revoked_tokens',
 ]);
 
@@ -92,6 +93,7 @@ const IMPORT_BLOCKED_SECURITY_TABLES = new Set([
   'user_permission_overrides',
   'authorization_audit_log',
   'auth_audit_log',
+  'table_order_links',
 ]);
 
 // Parse schema version; invalid or missing versions collapse to -1 or 0 to trigger mismatch handling.
